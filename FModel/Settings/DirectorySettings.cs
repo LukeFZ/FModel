@@ -21,7 +21,7 @@ public class DirectorySettings : ViewModel, ICloneable
             UeVersion = old?.UeVersion ?? ue,
             TexturePlatform = old?.TexturePlatform ?? ETexturePlatform.DesktopMobile,
             Versioning = old?.Versioning ?? new VersioningSettings(),
-            Endpoints = old?.Endpoints ?? EndpointSettings.Default(gameName),
+            Endpoints = old?.Endpoints ?? EndpointSettings.Default(gameName, ue),
             Directories = old?.Directories ?? CustomDirectory.Default(gameName),
             AesKeys = old?.AesKeys ?? new AesResponse { MainKey = aes, DynamicKeys = null },
             LastAesReload = old?.LastAesReload ?? DateTime.Today.AddDays(-1),

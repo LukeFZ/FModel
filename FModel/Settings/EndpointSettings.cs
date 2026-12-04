@@ -1,4 +1,5 @@
 using System.Linq;
+using CUE4Parse.UE4.Versions;
 using FModel.Framework;
 using FModel.ViewModels.ApiEndpoints;
 using Newtonsoft.Json;
@@ -8,18 +9,27 @@ namespace FModel.Settings;
 
 public class EndpointSettings : ViewModel
 {
-    public static EndpointSettings[] Default(string gameName)
+    public static EndpointSettings[] Default(string gameName, EGame game)
     {
         return gameName switch
         {
-            "Fortnite" or "Fortnite [LIVE]" => [
+            "Fortnite" or "Fortnite [LIVE]" =>
+            [
                 new("https://uedb.dev/svc/api/v1/fortnite/aes", "$.['mainKey','dynamicKeys']"),
                 new("https://uedb.dev/svc/api/v1/fortnite/mappings", "$.mappings.ZStandard")
             ],
-            "VALORANT" or "VALORANT [LIVE]" => [
+            "VALORANT" or "VALORANT [LIVE]" =>
+            [
                 new("https://uedb.dev/svc/api/v1/valorant/aes", "$.['mainKey','dynamicKeys']"),
                 new("https://uedb.dev/svc/api/v1/valorant/mappings", "$.mappings.ZStandard")
             ],
+            not null when game is EGame.GAME_InfinityNikkiCbt3
+                    or EGame.GAME_InfinityNikki
+                    or EGame.GAME_InfinityNikkiV19 =>
+                [
+                    new("https://gacha.lukefz.xyz/infinitynikki/keys", "$.['mainKey','dynamicKeys']"),
+                    new("https://gacha.lukefz.xyz/infinitynikki/mappings", "$.['url','fileName']")
+                ],
             _ => [new(), new()],
         };
     }
